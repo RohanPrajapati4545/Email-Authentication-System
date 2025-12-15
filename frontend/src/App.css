@@ -1,0 +1,170 @@
+
+body {
+    background: linear-gradient(to bottom right, #e8f3ff, #f7fbff);
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(59, 130, 246, 0.08);
+    border-radius: 50%;
+    animation: floatBg 12s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+body::before {
+    top: -80px;
+    left: -120px;
+}
+
+body::after {
+    bottom: -80px;
+    right: -120px;
+    animation-delay: 4s;
+}
+
+@keyframes floatBg {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(40px) scale(1.15); }
+}
+
+
+
+.first-box .card,
+.second-box .card {
+    height: auto;
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10) !important;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlideIn 0.9s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+.first-box input[type=text],
+.first-box input[type=password],
+.first-box input[type=email],
+.second-box input[type=text],
+.second-box input[type=email],
+.second-box input[type=password] {
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    transition: 0.25s ease;
+}
+
+
+.first-box input:focus,
+.second-box input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
+    transform: scale(1.02);
+    outline: none;
+}
+
+
+
+.first-box .btn,
+.second-box .btn {
+    color: white;
+    background-color: #3b82f6;
+    width: 90%;
+    padding: 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.first-box .btn:hover,
+.second-box .btn:hover {
+    background-color: #2563eb;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+}
+
+
+.first-box .btn:active::after,
+.second-box .btn:active::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    animation: rippleEffect 0.6s linear;
+}
+
+@keyframes rippleEffect {
+    to {
+        transform: translate(-50%, -50%) scale(40);
+        opacity: 0;
+    }
+}
+
+
+.first-box .btn1,
+.second-box .btn1 {
+    background: transparent;
+    color: #3b82f6;
+    border: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.first-box .btn1:hover,
+.second-box .btn1:hover {
+    color: #1d4ed8;
+}
+
+
+
+.first-box a,
+.second-box a {
+    text-decoration: none;
+    color: #ef4444;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.first-box a:hover,
+.second-box a:hover {
+    color: #dc2626;
+}
+
+
+
+.second-box input[type=file] {
+    display: none;
+}
+
+.second-box .profile-card input {
+    border: none;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
